@@ -2714,7 +2714,8 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # 저장소 이름을 주소의 경로로 씁니다. 이름을 바꿔도 따라갑니다.
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
